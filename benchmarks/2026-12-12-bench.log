@@ -1,0 +1,66 @@
+=== Ad Aggregator Benchmark (2026-12-12) ===
+Input: /home/pigx/data/ad_data.csv (995M, 1043304870 bytes)
+Runs (fast): 5
+Java: openjdk version "25.0.5.1" 2026-11-17 LTS OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS) OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing) 
+CPU: 4 Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz 0-3 (4 logical CPUs)
+Memory: 5.8Gi total, 3.2Gi available
+
+--- Building JAR (mvn -q package) ---
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.fusesource.jansi.internal.JansiLoader in an unnamed module (file:/mnt/c/Users/NSPDL/Apache/Maven/apache-maven-3.9.6/lib/jansi-2.4.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper (file:/mnt/c/Users/NSPDL/Apache/Maven/apache-maven-3.9.6/lib/guava-32.0.1-jre.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+
+--- Warmup (fast) ---
+engine=fast threads=4 rows=26843544 rejected=0 campaigns=50 elapsed_ms=2269
+peak_rss_mb=1053.6 rss_anon_mb=36.9 rss_file_mb=25.3
+
+--- Fast engine (5 runs) ---
+[fast #1] wall_ms=2346 max_rss_kb=1079564
+engine=fast threads=4 rows=26843544 rejected=0 campaigns=50 elapsed_ms=2175
+peak_rss_mb=1054.3 rss_anon_mb=37.7 rss_file_mb=25.3
+[fast #2] wall_ms=1888 max_rss_kb=1079008
+engine=fast threads=4 rows=26843544 rejected=0 campaigns=50 elapsed_ms=1779
+peak_rss_mb=1053.7 rss_anon_mb=36.8 rss_file_mb=25.3
+[fast #3] wall_ms=2115 max_rss_kb=1079240
+engine=fast threads=4 rows=26843544 rejected=0 campaigns=50 elapsed_ms=2004
+peak_rss_mb=1053.9 rss_anon_mb=37.4 rss_file_mb=25.3
+[fast #4] wall_ms=1920 max_rss_kb=1078632
+engine=fast threads=4 rows=26843544 rejected=0 campaigns=50 elapsed_ms=1786
+peak_rss_mb=1053.4 rss_anon_mb=36.6 rss_file_mb=25.3
+[fast #5] wall_ms=2041 max_rss_kb=1074896
+engine=fast threads=4 rows=26843544 rejected=0 campaigns=50 elapsed_ms=1873
+peak_rss_mb=1049.7 rss_anon_mb=33.1 rss_file_mb=25.3
+
+Fast median wall_ms=2041
+Fast median elapsed_ms=1873
+
+--- Fast engine with -Xmx64m ---
+[fast -Xmx64m] wall_ms=2265 max_rss_kb=1078744
+engine=fast threads=4 rows=26843544 rejected=0 campaigns=50 elapsed_ms=2156
+peak_rss_mb=1053.5 rss_anon_mb=36.6 rss_file_mb=25.3
+
+--- Simple engine (1 run) ---
+[simple] wall_ms=12785 max_rss_kb=198980
+engine=simple threads=1 rows=26843544 rejected=0 campaigns=50 elapsed_ms=12667
+peak_rss_mb=190.4 rss_anon_mb=164.8 rss_file_mb=25.7
+
+--- Task 12 Tuning: JDK 25 AOT Cache (-XX:AOTCacheOutput / -XX:AOTCache) ---
+Training run: elapsed_ms=1595 peak_rss_mb=1064.0 rss_anon_mb=51.7 rss_file_mb=21.7 (app.aot: 13905920 bytes)
+[aot #1] wall_ms=1125 elapsed_ms=1022
+[aot #2] wall_ms=1125 elapsed_ms=1016
+[aot #3] wall_ms=1436 elapsed_ms=1339
+[aot #4] wall_ms=1452 elapsed_ms=1356
+[aot #5] wall_ms=1709 elapsed_ms=1550
+AOT median wall_ms=1436
+AOT median elapsed_ms=1339
+
+--- Task 12 Tuning: Chunk Size Sweep (pre-optimization baseline, elapsed_ms, 5 runs each) ---
+chunkSize=1 MiB: 2478, 2814, 3305, 3164, 3011 -> median=3011
+chunkSize=4 MiB: 3053, 3233, 3063, 3202, 2914 -> median=3063 (kept as default; <10% diff)
+chunkSize=16 MiB: 3124, 3597, 2938, 3618, 3099 -> median=3124
